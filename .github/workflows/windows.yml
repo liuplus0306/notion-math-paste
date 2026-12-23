@@ -1,0 +1,46 @@
+name: Windows build
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Build, run checks and package
+        shell: pwsh
+        run: ./package.ps1
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v') && github.event_name == 'push'
+    needs: build
+    runs-on: windows-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Build verified release files
+        shell: pwsh
+        run: ./package.ps1
+      - name: Publish portable Windows package
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          gh release create "$env:RELEASE_TAG" --verify-tag --title "Notion Math Paste $env:RELEASE_TAG" --notes "Windows 便携版。下载 NotionMathPaste-Windows.zip，全部解压后运行 NotionMathPaste.exe。复制选区，在 Notion 桌面端正文中按 Ctrl+Alt+V。程序未签名，使用非官方剪贴板格式，建议先用空段试粘。详见 README。" dist/NotionMathPaste-Windows.zip dist/NotionMathPaste-Windows.zip.sha256

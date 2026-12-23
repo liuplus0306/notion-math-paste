@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>Notion Math Paste · 试用</title>
+<style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:760px;margin:2em auto;padding:0 24px;color:#183940}
+textarea{width:100%;padding:10px;font:16px/1.4 Consolas,monospace;box-sizing:border-box;border:1px solid #768b8b;border-radius:6px}
+label{display:block;margin:16px 0 6px;font-weight:600}kbd{background:#edf3f2;padding:2px 5px}
+</style>
+<h1>Notion Math Paste</h1>
+<p>启动程序。点击任一框全选样本，按 <kbd>Ctrl+C</kbd>。在 Notion 桌面端的普通正文中放置光标，按 <kbd>Ctrl+Alt+V</kbd>。单击公式检查可编辑源码。</p>
+<label for="sentence">单句 · 3 个行内公式</label>
+<textarea id="sentence" rows="2" readonly>给定 \(x\) 和 $y$，计算 \(x^2+y^2\)。</textarea>
+<label for="matrix">矩阵 · 2 行 2 列</label>
+<textarea id="matrix" rows="2" readonly>\[\begin{bmatrix}1&amp;2\\3&amp;4\end{bmatrix}\]</textarea>
+<label for="combined">混合排版 · 公式、列表和表格</label>
+<textarea id="combined" rows="14" readonly>## 样本平均值
+
+设有 \(n\) 个样本，观测值记为 $x_i$。
+
+\[
+\widehat{\mu}=\frac{1}{n}\sum_{i=1}^{n}x_i
+\]
+
+1. **收集数据**
+   - 检查缺失值
+   - 检查单位
+2. **计算平均值**
+
+| 样本 | 数值 |
+|---|---:|
+| A | 1 |
+| B | 3 |
+
+平均值为 \(2\)。</textarea>
+<script>document.querySelectorAll("textarea").forEach(box=>box.onclick=()=>box.select())</script>
+</html>

@@ -1,0 +1,39 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>NMP Local Receiver</title>
+<style>
+body{max-width:860px;margin:4vh auto;font:17px/1.6 "Microsoft YaHei",sans-serif;color:#17323b}
+h1{font-size:25px}label{display:block;margin-top:16px}textarea,div{display:block;width:96%;padding:12px;font:17px/1.5 Consolas,monospace;border:1px solid #738790;border-radius:6px}pre{background:#ecf6f7;padding:12px;white-space:pre-wrap}
+</style>
+<h1>Notion Math Paste · 本地传输测试</h1>
+本页只核对 Chrome 收到的格式，不连接 Notion。粘贴时只显示结构计数。
+<label for="sample">1　点击样本，按 Ctrl+A、Ctrl+C。</label>
+<textarea id="sample" rows="3">在 \(\mathbf H\) 和 $N$ 下
+\[\sum_{i=1}^N x_i\]
+尾段 \(\rho\)。</textarea>
+<label>2　运行 ReceiverTest.exe --lab，点击下框，按 Ctrl+Alt+V。</label>
+<div id="box" role="textbox" aria-label="接收测试" contenteditable="true">左侧｜右侧</div>
+<pre id="result">等待粘贴</pre>
+<label>3　用普通 Ctrl+V 复核恢复结果。</label>
+<textarea id="verify" rows="1"></textarea>
+<script>
+const el=id=>document.getElementById(id);
+el("box").onclick=()=>{const s=getSelection();s.collapse(el("box").firstChild,2)};
+let calls=0;
+el("box").onpaste=ev=>{
+ ev.preventDefault();
+ const d=ev.clipboardData,s=getSelection();
+ const key=[...d.types].find(t=>/^text\/_notion-(multi-)?text-production$/.test(t));
+ const summary=[++calls+" 次 paste   "+d.types.join(", "), "光标 "+s.anchorOffset+" / 选区折叠 "+s.isCollapsed];
+ try {
+  const v=JSON.parse(d.getData(key));
+  const blocks=v.editing?[{type:"text",properties:{title:v.editing}}]:v.blockSelection.blocks.map(b=>b.blockSubtree.block[b.blockId].value);
+  const n=blocks.flatMap(b=>b.properties.title).filter(t=>t[0]==="\u204d"&&t[1][0][0]==="e").length;
+  summary.push("行内 "+n+"   行间 "+blocks.filter(b=>b.type==="equation").length+"   顺序 "+blocks.map(b=>b.type).join(" → "));
+ } catch {summary.push("未收到有效的自定义格式");}
+ el("result").textContent=summary.join("\n");
+};
+el("verify").onpaste=ev=>{
+ ev.preventDefault();el("verify").value=ev.clipboardData.getData("text/plain").replace(/\r\n/g,"\n")===el("sample").value?"PASS 原文一致":"未匹配样本";
+};
+</script></html>

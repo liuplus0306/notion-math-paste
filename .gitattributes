@@ -1,0 +1,8 @@
+* text=auto
+*.cs text eol=lf
+*.cmd text eol=crlf
+*.md text eol=lf
+*.html text eol=lf
+*.yml text eol=lf
+*.ps1 text eol=lf
+hotkey.txt text eol=crlf
