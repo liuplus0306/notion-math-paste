@@ -6,7 +6,12 @@
 
 [下载 Windows 便携版](https://github.com/liuplus0306/notion-math-paste/releases/latest/download/NotionMathPaste-Windows.zip) · [版本与校验值](https://github.com/liuplus0306/notion-math-paste/releases) · [源码编译](#从源码编译) · [MIT 许可证](LICENSE)
 
-> 实验版。已在 Windows 11 x64、Notion 桌面端 7.44.0 上测试。项目独立开发，使用未公开的 Notion 剪贴板格式。Notion 更新后建议先试粘一小段。
+> [!WARNING]
+> **Notion 更新后，请先在空白段落试粘。** 本工具是独立开发的实验版，依赖 Notion 未公开的剪贴板格式。如果 Notion 改变富文本或公式的编码方式，或调整粘贴规则，部分功能可能失效。已实测环境为 Windows 11 x64 和 Notion 桌面端 7.44.0。
+>
+> 用 **Ctrl+Alt+V** 粘贴[样本均值示例](#用样本均值测试)，确认 **3 个行内公式和 1 个独立公式块** 都能点开编辑。托盘提示“已发出”仅表示程序已发送粘贴按键。
+>
+> 若公式变成普通文字、内容缺失或排版错乱，请暂停在重要笔记中使用，先查看[排查步骤](#遇到问题时)和[最新版本](https://github.com/liuplus0306/notion-math-paste/releases)。如仍能复现，可在 [Issues](https://github.com/liuplus0306/notion-math-paste/issues) 提供版本号和脱敏示例。
 
 > **复制用 Ctrl+C，在 Notion 正文里用 Ctrl+Alt+V 转换粘贴。** 普通的 Ctrl+V 仍按 Notion 自己的方式粘贴，不会触发本工具。两种粘贴方式选一种即可。
 
