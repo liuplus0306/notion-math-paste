@@ -7,7 +7,7 @@ try {
     New-Item -ItemType Directory -Force -Path $stage | Out-Null
     $name = "NotionMathPaste-Windows.zip"
     $out = Join-Path $stage $name
-    $files = @('NotionMathPaste.exe','hotkey.txt','README.md','LICENSE','tests/samples.html')
+    $files = @('NotionMathPaste.exe','hotkey.txt','README.md','LICENSE','tests/samples.html','icons/128.png','icons/NotionMathPaste.ico')
     Add-Type -AssemblyName System.IO.Compression.FileSystem
     $fileStream = [IO.File]::Open($out,[IO.FileMode]::Create)
     try {

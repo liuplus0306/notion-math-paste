@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 256 256">
+<defs>
+ <linearGradient id="sheet" x2="0.28" y2="1"><stop stop-color="#fff"/><stop offset=".60" stop-color="#fdfdff"/><stop offset="1" stop-color="#dce2f4"/></linearGradient>
+ <linearGradient id="blue" x1=".25" y1="0" x2=".7" y2="1"><stop stop-color="#6098ff"/><stop offset=".46" stop-color="#3a60ed"/><stop offset="1" stop-color="#4d2ad5"/></linearGradient>
+ <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#454754"/><stop offset=".8" stop-color="#14151b"/></linearGradient>
+</defs>
+<rect x="19" y="33" width="194" height="208" rx="26" fill="#111323"/>
+<rect x="16" y="28" width="192" height="205" rx="24" fill="url(#sheet)" stroke="#12131b" stroke-width="11"/>
+<path fill="url(#metal)" stroke="#12131b" stroke-width="6" d="M65 22H86 Q90 5 112 5 Q134 5 138 22H159 Q167 22 167 32V47Q167 55 157 55H67Q57 55 57 47V32Q57 22 65 22Z"/>
+<circle cx="112" cy="24" r="6" fill="#f5f7ff"/>
+<path fill="#13151c" d="M52 78H91L143 151V94L129 90V78H172V90L161 94V185L143 190L81 103V171L96 175V187H52V175L64 171V94L52 90Z"/>
+<g transform="translate(193 193) scale(1)">
+<circle cy="2" r="59" fill="#1c1951"/>
+<circle r="56.5" fill="url(#blue)" stroke="#fff" stroke-width="5"/>
+<path fill="white" d="M-25 -32H27V-13H18L15 -21H-6L13 -1L-7 21H16L20 12H29L26 32H-26V23L-2 0L-25 -23Z"/>
+</g>
+</svg>

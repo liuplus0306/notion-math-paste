@@ -1,3 +1,5 @@
+<img src="icons/128.png" width="80" height="80" alt="Notion Math Paste 图标">
+
 # Notion Math Paste
 
 把从 Codex、ChatGPT 或其他应用中选取的内容，粘贴到 **Windows 版 Notion 当前光标处**。正文里的公式可以点开继续编辑，独立公式会成为公式块。无需 Notion API 密钥、页面 ID 或浏览器扩展。
@@ -6,20 +8,21 @@
 
 > 实验版。已在 Windows 11 x64、Notion 桌面端 7.44.0 上测试。项目独立开发，使用未公开的 Notion 剪贴板格式。Notion 更新后建议先试粘一小段。
 
+> **复制用 Ctrl+C，在 Notion 正文里用 Ctrl+Alt+V 转换粘贴。** 普通的 Ctrl+V 仍按 Notion 自己的方式粘贴，不会触发本工具。两种粘贴方式选一种即可。
+
 ## 第一次使用
 
-1. 下载 `NotionMathPaste-Windows.zip`，右键选择“全部解压”。双击 **NotionMathPaste.exe**。右下角通知区域会出现图标，可能收在 ∧ 菜单里。程序没有主窗口。
-2. 用鼠标选取一段回答，包含完整的文字和公式，按 **Ctrl+C**。
-3. 在 Notion 桌面端打开已有页面，单击普通正文，让光标闪烁。请勿选中已有文字。按 **Ctrl+Alt+V** 后松开，等约 1–2 秒再继续输入。
-4. 单击结果中的公式查看 LaTeX。若结果有误，确认刚才的操作后在 Notion 中按 **Ctrl+Z** 撤销。
+1. **启动程序。** 下载 `NotionMathPaste-Windows.zip`，选择“全部解压”，双击 `NotionMathPaste.exe`。程序没有主窗口。任务栏右下角出现带蓝色 Σ 的剪贴板图标时，悬停可查看当前快捷键，默认显示 `Notion Math Paste Ctrl+Alt+V`。图标可能收在小箭头里，请勿重复启动。
+2. **复制完整内容。** 在 ChatGPT、Codex 或其他来源选中正文和完整的公式，按 **Ctrl+C**。也可以使用回答的复制按钮。保留公式两端的标记，例如 `\(n\)` 或 `$x_i$`。
+3. **放置光标。** 打开 Notion 页面，单击普通正文，让光标闪烁，不要选中文字。单句可插入段落中间。包含独立公式、多个段落或表格时，建议先按 Enter 新建一个空段。避开页面标题、代码块、评论框和数据库单元格。
+4. **转换粘贴。** 按住 **Ctrl** 和 **Alt**，轻按一次 **V**，然后松开三个键。等待约 1–2 秒，期间不要切换窗口、再次复制或补按 Ctrl+V。工具会自行发送粘贴操作，并尝试恢复原剪贴板。
+5. **检查结果。** 单击公式，确认能打开 Notion 的公式编辑器并看到 LaTeX 源码。若刚才误用了 Ctrl+V，先确认最后一次操作是那次粘贴，按 **Ctrl+Z** 撤销，再在空段用 **Ctrl+Alt+V** 重试。
 
-正常运行时只需启动一次。关闭程序后重新运行即可再次使用。普通 Ctrl+V 的行为不变。程序不会自动设置开机启动。
+## 用样本均值测试
 
-### 试一试
+只复制下面框内从“设有”到最后一个句号的内容。查看 README 源文件时，别把上下两行三个反引号一起复制进去。
 
-解压后打开 `tests/samples.html`，单击样本框即可全选。也可以直接复制下框的内容，在 Notion 的空段中用快捷键粘贴。
-
-```text
+```latex
 设有 \(n\) 个样本，观测值记为 $x_i$。
 
 \[
@@ -29,16 +32,33 @@
 样本均值记作 \(\widehat{\mu}\)。
 ```
 
-预期得到三处行内公式和一个独立的求和公式块。单句可粘在句中。多段内容会拆分段落，建议首次用空白段落测试。不要在评论框、标题、代码块或数据库里首次试用。
+在 Notion 空白正文按 **Ctrl+Alt+V** 后，预期得到 **3 个区块，共 3 个行内公式和 1 个独立公式**。
 
-### 快捷键和退出
+| 位置 | 预期效果 |
+| --- | --- |
+| 第一段 | `n` 和 `x_i` 是两个可编辑的行内公式，i 显示为下标 |
+| 中间 | 样本均值等式单独成块，含分数和求和符号，求和下限为 i = 1，上限为 n |
+| 最后一段 | `\widehat{\mu}` 是一个可编辑的行内公式 |
 
-| 操作 | 方法 |
-|---|---|
-| 转换并粘贴 | Ctrl+Alt+V |
-| 退出 | 右键通知区图标，选择“退出 Notion Math Paste” |
-| 改键 | 先退出，修改同目录的 `hotkey.txt`，将 V 换成单个英文字母，如 M。重启后使用 Ctrl+Alt+M |
-| 卸载 | 退出后移除解压目录 |
+## 遇到问题时
+
+| 现象 | 处理方法 |
+| --- | --- |
+| 粘贴后仍显示原文、美元符或反斜杠 | 先核对是否用了 **Ctrl+Alt+V**。若已使用，试着只复制上面的样本内容，避开代码围栏。工具会保留代码中的公式源码。 |
+| 按键没有反应 | 悬停托盘图标，查看实际快捷键。确认光标位于普通正文、没有选区，按键后松开全部按键。若提示快捷键被占用，先检查是否已运行一个实例。 |
+| 提示无法确认焦点、文档或域名 | 关闭弹窗，回到 Notion 普通正文，单击空段后重试。优先用 Notion 桌面端。 |
+| 公式缺失、求和下标不对或出现多余的反斜杠 | 改用回答的复制按钮获取 Markdown 源文。检查公式两端是否完整，求和下标应写成 `\sum_{i=1}^{n}`，普通行末不要额外加反斜杠。矩阵中的 `\\` 分行符需要保留。 |
+| 提示剪贴板格式不支持或内容过大 | 只选文字和公式，避开图片、文件，分段复制。若仍失败，使用源码构建目录里的 `Inspect.cmd` 查看识别计数。 |
+| 提示已发出，但结果不符合预期 | 先检查实际插入的内容，避免连续粘贴。用上述样本在空段复测，再对比原文。若样本也失败，记录 Notion 版本、来源和托盘提示。 |
+
+## 托盘、快捷键和自启动
+
+- **固定图标**。展开任务栏右下角的小箭头，把带蓝色 Σ 的剪贴板图标拖到小箭头旁的显示区域。
+- **退出**。右键单击托盘图标，选择“退出 Notion Math Paste”。
+- **更换快捷键**。先退出程序，用记事本打开同目录的 [hotkey.txt](hotkey.txt)，只填一个英文字母。例如改成 `M`，保存并重新启动后即可使用 **Ctrl+Alt+M**。改回 `V` 后重启可恢复默认。组合键在程序运行期间全局注册。
+- **创建桌面快捷方式**。右键单击 `NotionMathPaste.exe`，选择“显示更多选项” → “发送到” → “桌面快捷方式”。图标已嵌入主程序。如需手动设置，可在快捷方式属性里选择 [NotionMathPaste.ico](icons/NotionMathPaste.ico)。
+- **随 Windows 登录启动（可选）**。程序默认不会设置自启动。按 **Win+R**，输入 `shell:startup`，按回车，把桌面快捷方式复制到打开的文件夹。删除该快捷方式即可取消自启动。
+- **更新或卸载**。先退出程序。更新时保留自定义的 `hotkey.txt`，若更换解压目录，请更新桌面和登录启动快捷方式。卸载时删除对应快捷方式和解压目录即可。
 
 ## 支持范围
 
@@ -78,4 +98,4 @@
 
 ## English
 
-A Windows tray utility for pasting selected Markdown and LaTeX into Notion Desktop as editable equations, lists and simple tables. Extract the [portable ZIP](https://github.com/liuplus0306/notion-math-paste/releases/latest/download/NotionMathPaste-Windows.zip), run `NotionMathPaste.exe`, copy a selection with **Ctrl+C**, then place the caret in a normal Notion paragraph and press **Ctrl+Alt+V**. Wait one or two seconds before copying again. To quit, right-click the tray icon. The app processes clipboard data locally and uses an undocumented Notion format. Test a small selection after client updates. No account token or browser extension is needed.
+A Windows tray utility for pasting selected Markdown and LaTeX into Notion Desktop as editable equations, lists and simple tables. Extract the [portable ZIP](https://github.com/liuplus0306/notion-math-paste/releases/latest/download/NotionMathPaste-Windows.zip), run `NotionMathPaste.exe`, copy a selection with **Ctrl+C**, then place the caret in a normal Notion paragraph and press **Ctrl+Alt+V**. Regular Ctrl+V skips conversion. Wait one or two seconds before copying again. To quit, right-click the tray icon. The app processes clipboard data locally and uses an undocumented Notion format. Test a small selection after client updates. No account token or browser extension is needed.

@@ -10,8 +10,8 @@ set "OPT=/nologo /codepage:65001 /optimize+ /r:System.Web.Extensions.dll"
 Test.exe || exit /b 1
 "%NET%\csc.exe" %OPT% /target:exe /out:Probe.exe src\Probe.cs %SHARED% || exit /b 1
 set "WPF=/r:%NET%\WPF\UIAutomationClient.dll /r:%NET%\WPF\UIAutomationTypes.dll /r:%NET%\WPF\WindowsBase.dll"
-"%NET%\csc.exe" %OPT% %WPF% /target:exe /out:ReceiverTest.exe src\Paste.cs src\Transport.cs %SHARED% || exit /b 1
-"%NET%\csc.exe" %OPT% %WPF% /target:winexe /out:NotionMathPaste.exe src\Paste.cs src\Transport.cs %SHARED% || exit /b 1
+"%NET%\csc.exe" %OPT% %WPF% /resource:icons\NotionMathPaste.ico,NotionMathPaste.ico /target:exe /out:ReceiverTest.exe src\Paste.cs src\Transport.cs %SHARED% || exit /b 1
+"%NET%\csc.exe" %OPT% %WPF% /resource:icons\NotionMathPaste.ico,NotionMathPaste.ico /target:winexe /win32icon:icons\NotionMathPaste.ico /out:NotionMathPaste.exe src\Paste.cs src\Transport.cs %SHARED% || exit /b 1
 echo Built NotionMathPaste.exe
 popd
 endlocal

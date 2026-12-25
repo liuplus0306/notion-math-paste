@@ -28,6 +28,7 @@ internal sealed class Paste : NativeWindow,IDisposable {
     static bool once;
     static bool codexSample;
     readonly NotifyIcon icon;
+    readonly Icon trayIcon;
     uint letter;
     internal Paste(bool test){
         lab=test;
@@ -39,7 +40,9 @@ internal sealed class Paste : NativeWindow,IDisposable {
         if(!Clip.RegisterHotKey(Handle,1,0x4003,letter))throw new Exception("Ctrl+Alt+"+key+" 被占用，请修改 hotkey.txt 或退出已运行的工具");
         var menu=new ContextMenuStrip();
         menu.Items.Add("退出 Notion Math Paste",null,delegate{Application.ExitThread();});
-        icon=new NotifyIcon{Icon=SystemIcons.Application,ContextMenuStrip=menu,
+        using(var stream=typeof(Paste).Assembly.GetManifestResourceStream("NotionMathPaste.ico"))
+            trayIcon=new Icon(stream,SystemInformation.SmallIconSize);
+        icon=new NotifyIcon{Icon=trayIcon,ContextMenuStrip=menu,
             Text="Notion Math Paste "+(lab?"LAB ":"")+"Ctrl+Alt+"+key,Visible=true};
         Notice("已就绪  Ctrl+Alt+"+key+(lab?"  仅本地接收测试":"  仅 Notion 正文，先用测试页"));
     }
@@ -125,7 +128,7 @@ internal sealed class Paste : NativeWindow,IDisposable {
             if(once)Application.ExitThread();
         } else base.WndProc(ref msg);
     }
-    public void Dispose(){Clip.UnregisterHotKey(Handle,1);icon.Visible=false;icon.Dispose();DestroyHandle();}
+    public void Dispose(){Clip.UnregisterHotKey(Handle,1);icon.Visible=false;icon.Dispose();trayIcon.Dispose();DestroyHandle();}
     [STAThread] internal static int Main(string[] args) {
         bool lab=args.Contains("--lab");
         codexSample=args.Contains("--codex-sample");
